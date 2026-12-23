@@ -1,0 +1,12 @@
+{
+  "name": "fine-print",
+  "version": "1.0.0",
+  "description": "Checks an AI support answer against a policy, claim by claim.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node cli.js",
+    "test": "node --test"
+  }
+}

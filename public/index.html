@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine Print</title>
+<meta name="description" content="Checks an AI support answer against a policy, claim by claim.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name">Fine Print <span>Checks an AI answer against the policy</span></p>
+  <div class="examples" id="examples" role="group" aria-label="Choose an answer to check"></div>
+</header>
+
+<main>
+  <div class="verdict">
+    <div role="status">
+      <h1 id="title">Checking…</h1>
+      <p id="detail"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="cancel" hidden>Cancel</button>
+      <button type="button" id="edit">Edit text</button>
+    </div>
+  </div>
+
+  <div class="sheets">
+    <section class="sheet answer" aria-labelledby="answer-name">
+      <h2 id="answer-name">AI’s answer</h2>
+      <div id="answer" class="text"></div>
+      <textarea id="answer-input" aria-labelledby="answer-name" placeholder="Paste the AI’s answer here" hidden></textarea>
+      <ol id="notes" class="notes" aria-label="Claims"></ol>
+    </section>
+
+    <section class="sheet policy" aria-labelledby="policy-name">
+      <h2 id="policy-name">Policy</h2>
+      <div id="policy" class="text"></div>
+      <textarea id="policy-input" aria-labelledby="policy-name" placeholder="Paste the policy here" hidden></textarea>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Fine Print compares words, numbers and conditions. It doesn’t understand meaning, so a person should still read the answer. The example shop is made up.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
