@@ -8,26 +8,26 @@ The hardest bad answers to spot are nearly right. The policy says "Unopened item
 
 ## Run it
 
-You need Node 20 or newer. There is nothing to install and no API key.
+You need Python 3.9 or newer. There is nothing to install and no API key.
 
 ```bash
-npm start
+python3 app.py
 ```
 
-Then open http://localhost:3000. For the tests:
+Then open http://localhost:3000. On Windows, type `python` instead of `python3`. For the tests:
 
 ```bash
-npm test
+python3 -m unittest
 ```
 
 There is also a command line version:
 
 ```bash
-node cli.js --demo
+python3 cli.py --demo
 ```
 
 ```bash
-node cli.js policy.txt answer.txt
+python3 cli.py policy.txt answer.txt
 ```
 
 Add `--json` for machine-readable output. It exits with 0 if every claim is supported, 1 if something needs fixing, and 2 if it couldn't run.
@@ -43,14 +43,21 @@ Add `--json` for machine-readable output. It exits with 0 if every claim is supp
 
 ## How it works
 
-`check(policy, answer)` in `public/checker.js` does everything. The page, the command line and the tests all call it.
+`check(policy, answer)` in `checker.py` does everything. The page, the command line and the tests all call it.
 
 1. **Split** the answer into claims. Greetings and questions are skipped.
 2. **Match** each claim to the closest policy line by shared words. Rare words count more.
 3. **Compare** the details that change meaning: numbers and units, yes or no, conditions ("only", "unless", "unopened"), and promises ("may" becoming "will").
 4. **Decide** the verdict and give the reason in plain words.
 
-The word lists are in `public/words.js`. The examples, with the verdicts I expect, are in `public/cases.js`.
+| File | What it does |
+|---|---|
+| `checker.py` | The checker |
+| `words.py` | The word lists it relies on |
+| `cases.py` | The example policy and answers, with the verdicts I expect |
+| `page.py`, `app.py` | The web page and its small server. No JavaScript. |
+| `cli.py` | The command line version |
+| `test_checker.py` | The tests |
 
 ## How I checked it
 
@@ -80,4 +87,4 @@ I'd replace the word matching in step 2 with a small language model that runs lo
 
 It doesn't list required facts that the answer never mentions. I put the time into dropped conditions instead.
 
-Built with Claude Code. Fonts: Libre Franklin and Reenie Beanie, both under the SIL Open Font License (`public/fonts`).
+Built with Claude Code. Fonts: Libre Franklin and Reenie Beanie, both under the SIL Open Font License (`static/fonts`).
