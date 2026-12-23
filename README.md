@@ -61,13 +61,15 @@ Add `--json` for machine-readable output. It exits with 0 if every claim is supp
 
 ## How I checked it
 
-The four examples were written alongside the checker, so passing them proves little. I also ran about 50 awkward sentences against other made-up policies. That turned up real bugs, including:
+The four examples were written alongside the checker, so passing them proves little. Claude Code also ran about 50 awkward sentences against the example policy and other made-up ones. That turned up real bugs, including:
 
 - "All orders ship free" passed when the policy said "Orders over $50 ship free".
 - "We will replace the item" passed when the policy said "If the item is faulty".
 - For "cannot transfer without approval", the suggested wording would have reversed the rule.
 
 All three are fixed and have tests.
+
+I then ran four answers against part of a real policy, the [37signals cancellation policy](https://github.com/basecamp/policies/blob/master/cancellation/index.md) (CC BY 4.0). Three verdicts were right: it caught a wrong deadline (90 days instead of 30), a "may" that had become "will", and an invented free month. One was wrong: "You won't be charged after you cancel" came out as "Not in policy", although the policy says "We won't bill you again once you cancel". The checker doesn't know that "charged" and "bill" mean the same thing.
 
 ## Where it gets it wrong
 
