@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     port = int(os.environ.get("PORT", 3000))
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        server = ThreadingHTTPServer((os.environ.get("HOST", "127.0.0.1"), port), Handler)
     except OSError:
         sys.exit(f"Port {port} is busy. Try: PORT=3001 python3 app.py")
     print(f"Fine Print is running at http://localhost:{port} (Ctrl+C to stop)", flush=True)
